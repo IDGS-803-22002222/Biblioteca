@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard SISE - Pobreza en México</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="css/style.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dashboard SISE - Pobreza en México</h1>
+            <p>Sistema de Inteligencia Social y Económica (2018-2024)</p>
+        </div>
+        
+        <div class="year-selector">
+            <label for="yearSelect">Seleccionar año:</label>
+            <select id="yearSelect"><option value="">Cargando años...</option></select>
+        </div>
+        
+        <div class="stats-summary" id="summaryStats"></div>
+        
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="pobreza">Pobreza General</button>
+                <button class="tab-button" data-tab="carencias">Carencias Sociales</button>
+                <button class="tab-button" data-tab="multidimensional">Medición Multidimensional</button>
+                <button class="tab-button" data-tab="ingresos">Ingresos y Gastos</button>
+                <button class="tab-button" data-tab="laboral">Pobreza Laboral</button>
+            </div>
+        </div>
+        
+        <!-- Tab Content: Pobreza General -->
+        <div class="tab-content active" id="pobreza-content">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Pobreza por Género</h3>
+                    <p class="chart-description">Distribución de la pobreza entre hombres y mujeres</p>
+                    <canvas id="pobrezaGeneroChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Pobreza por Grupo de Edad</h3>
+                    <p class="chart-description">Incidencia de pobreza por rangos etarios</p>
+                    <canvas id="pobrezaEdadChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Pobreza por Nivel Educativo</h3>
+                    <p class="chart-description">Relación entre nivel educativo y situación de pobreza</p>
+                    <canvas id="pobrezaEducacionChart"></canvas>
+                </div>
+                
+                <div class="chart-container chart-wide">
+                    <h3>Pobreza por Entidad Federativa</h3>
+                    <p class="chart-description">Estados con mayor incidencia de pobreza</p>
+                    <canvas id="pobrezaEstadoChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Content: Carencias Sociales -->
+        <div class="tab-content" id="carencias-content">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Acceso a Servicios de Salud</h3>
+                    <p class="chart-description">Población sin acceso a servicios de salud</p>
+                    <canvas id="carenciasSaludChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Acceso a Seguridad Social</h3>
+                    <p class="chart-description">Carencia por acceso a seguridad social</p>
+                    <canvas id="carenciasSeguridadChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Servicios Básicos en Vivienda</h3>
+                    <p class="chart-description">Carencias en servicios básicos del hogar</p>
+                    <canvas id="carenciasServiciosChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Acceso a Alimentación</h3>
+                    <p class="chart-description">Carencia por acceso a la alimentación</p>
+                    <canvas id="carenciasAlimentacionChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Content: Medición Multidimensional -->
+        <div class="tab-content" id="multidimensional-content">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Rezago Educativo por Estado</h3>
+                    <p class="chart-description">Porcentaje de población en rezago educativo</p>
+                    <canvas id="rezagoEducativoChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Calidad de Vivienda</h3>
+                    <p class="chart-description">Carencias por calidad y espacios de vivienda</p>
+                    <canvas id="calidadViviendaChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Tipos de Pobreza</h3>
+                    <p class="chart-description">Pobreza extrema vs pobreza moderada</p>
+                    <canvas id="tiposPobrezaChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Concentración Geográfica</h3>
+                    <p class="chart-description">Sur-Sureste vs resto del país</p>
+                    <canvas id="concentracionChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Content: Ingresos y Gastos -->
+        <div class="tab-content" id="ingresos-content">
+            <div class="charts-grid">
+                
+                <!--  <div class="chart-container">
+                    <h3>Distribución por Deciles</h3>
+                    <p class="chart-description">Distribución de ingresos por deciles de población</p>
+                    <canvas id="decilesChart"></canvas>
+                </div>
+                 -->
+               
+                <div class="chart-container">
+                    <h3>Fuentes de Ingreso</h3>
+                    <p class="chart-description">Principales fuentes de ingreso familiar</p>
+                    <canvas id="fuentesIngresoChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Gasto Familiar Promedio</h3>
+                    <p class="chart-description">Distribución del gasto familiar por categorías</p>
+                    <canvas id="gastoFamiliarChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Ingreso Per Cápita por Estado</h3>
+                    <p class="chart-description">Ingreso promedio per cápita por entidad federativa</p>
+                    <canvas id="ingresoPerCapitaChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Content: Pobreza Laboral -->
+        <div class="tab-content" id="laboral-content">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Ingreso Laboral Insuficiente</h3>
+                    <p class="chart-description">Población con ingreso laboral insuficiente</p>    
+                    <canvas id="ingresoInsuficienteChart"></canvas>
+                </div>
+               
+                 
+                
+                <!--  <div class="chart-container">
+                    <h3>Empleo Formal vs Informal</h3>
+                    <p class="chart-description">Distribución entre empleo formal e informal</p>
+                    <canvas id="formalInformalChart"></canvas>
+                </div> 
+                <div class="chart-container">
+                    <h3>Evolución Bajo Línea de Pobreza</h3>
+                    <p class="chart-description">Tendencia de población bajo línea de pobreza</p>
+                    <canvas id="evolucionLineaChart"></canvas>
+                </div>
+                -->
+                
+                <div class="chart-container">
+                    <h3>Pobreza Laboral Rural vs Urbana</h3>
+                    <p class="chart-description">Comparación de pobreza laboral por zona</p>
+                    <canvas id="ruralUrbanaChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading -->
+    <div id="loadingDiv" class="loading" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>Cargando datos del SISE...</p>
+    </div>
+    
+    <!-- Error -->
+    <div id="errorDiv" class="error" style="display:none;"></div>
+    
+    <script src="js/pobreza.js" type="text/javascript"></script>
+</body>
+</html>
